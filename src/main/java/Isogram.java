@@ -1,3 +1,6 @@
+import java.util.HashSet;
+import java.util.Set;
+//import java.util.Map;
 
 public class Isogram {
     /**
@@ -12,7 +15,22 @@ public class Isogram {
      * @param str a String.
      * @return true if str is an isogram, false otherwise.
      */
-    public boolean isIsogram(String str){
-        return false;
+    public boolean isIsogram(String str)
+    {
+        Set<Character> seen = new HashSet<>();
+        for(int i = 0; i < str.length(); i++)
+        {
+            if(!seen.contains(str.charAt(i)))
+            {
+                seen.add(str.charAt(i));
+            }
+
+            else
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
